@@ -106,6 +106,3 @@ unset __conda_setup
 # De-duplicate $PATH (zsh keeps `path` and `PATH` linked; -U enforces uniqueness)
 typeset -U path PATH
 
-
-# Added by Antigravity CLI installer
-export PATH="/Users/nsk/.local/bin:$PATH"
