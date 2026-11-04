@@ -37,7 +37,7 @@ Here are some useful packages.
 
 - [`copyq`](https://github.com/hluk/CopyQ) for a clipboard manager. For adding to Wayland-GNOME, add a keyboard shortcut "Super + V" as `copyq toggle` (also see [this issue](https://github.com/hluk/CopyQ/issues/1243))
 
-- [fzf](https://github.com/junegunn/fzf) for fuzzy finding, navigating through the file system. Expected at `$HOME/.fzf` (the default location used by fzf's install script).
+- [fzf](https://github.com/junegunn/fzf) for fuzzy finding, navigating through the file system. The user install is looked up at `$HOME/.fzf` (the default location used by fzf's install script) and `$HOME/tools/fzf`, and is preferred over an apt-packaged fzf; if only an older apt fzf (< 0.48, no `fzf --bash`/`--zsh`) is present, its bundled key bindings are used as a fallback.
 
   `C-t` for getting files, `M-c` for changing directories and `C-r` for using bash commands in bash history. Some add-ons are provided [here](./.config/fzf/.fzf.bash). Helps with [git](https://github.com/junegunn/fzf-git.sh) as well.
 

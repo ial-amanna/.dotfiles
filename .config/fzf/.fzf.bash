@@ -1,8 +1,13 @@
 # Setup fzf
 # ---------
-if [[ -d "$HOME/.fzf/bin" && ! "$PATH" == *$HOME/.fzf/bin* ]]; then
-    PATH="$HOME/.fzf/bin${PATH:+:${PATH}}"
-fi
+# Prefer a user-installed fzf over an apt/packaged one.
+# $HOME/.fzf is the default of fzf's install script; $HOME/tools/fzf is also used.
+for _fzf_bin in "$HOME/tools/fzf/bin" "$HOME/.fzf/bin"; do
+    if [[ -d "$_fzf_bin" && ":$PATH:" != *":$_fzf_bin:"* ]]; then
+        PATH="$_fzf_bin:$PATH"
+    fi
+done
+unset _fzf_bin
 
 if [[ -f "$HOME/.config/fzf/fzf-git.sh" ]]; then
     source "$HOME/.config/fzf/fzf-git.sh"
@@ -24,4 +29,12 @@ export FZF_ALT_C_OPTS="$FZF_DEFAULT_OPTS \
 export FZF_CTRL_T_COMMAND='fd -HI --ignore-file $HOME/.config/fzf/.fzffdignore'
 export FZF_ALT_C_COMMAND='fd -HI --type d --ignore-file $HOME/.config/fzf/.fzffdignore'
 
-eval "$(fzf --bash)"
+# `fzf --bash` requires fzf >= 0.48. On machines with only the older
+# apt-packaged fzf, fall back to its bundled bindings instead of erroring.
+if _fzf_integration="$(fzf --bash 2>/dev/null)"; then
+    eval "$_fzf_integration"
+    unset _fzf_integration
+else
+    [[ -f /usr/share/doc/fzf/examples/completion.bash ]] && source /usr/share/doc/fzf/examples/completion.bash
+    [[ -f /usr/share/doc/fzf/examples/key-bindings.bash ]] && source /usr/share/doc/fzf/examples/key-bindings.bash
+fi
