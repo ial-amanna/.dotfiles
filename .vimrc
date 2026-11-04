@@ -8,6 +8,8 @@ set number relativenumber
 set tabstop=4
 " Use space characters instead of tabs
 set expandtab
+" Copy indent to new lines, and adjust for braces/keywords
+set smartindent
 filetype indent on
 
 " Do not save backup files
