@@ -59,6 +59,10 @@ export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quo
 export VISUAL=vim
 export EDITOR="$VISUAL"
 
+# Use GNOME Keyring's ssh-agent when available (Linux/GNOME only)
+_gcr_ssh_sock="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/gcr/ssh"
+[ -S "$_gcr_ssh_sock" ] && export SSH_AUTH_SOCK="$_gcr_ssh_sock"
+unset _gcr_ssh_sock
 [ -f ~/.ssh/id_ed25519 ] && ssh-add -q ~/.ssh/id_ed25519 2>/dev/null
 
 [ -d "/usr/local/go/bin" ] && export PATH=$PATH:/usr/local/go/bin
