@@ -50,6 +50,15 @@ args_of() {
 	awk -v p="$1" '$1 == p { $1=""; $2=""; sub(/^  /, ""); print }' <<<"$PS_OUT"
 }
 
+# Print the working directory of pid $1 (/proc is Linux-only; macOS uses lsof).
+pid_cwd() {
+	if [[ -e "/proc/$1/cwd" ]]; then
+		readlink -f "/proc/$1/cwd"
+	else
+		lsof -a -p "$1" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p'
+	fi
+}
+
 # Print the newest chat ID whose meta.json cwd equals $1 (empty if none).
 chat_for_cwd() {
 	python3 - "$1" <<'PY'
@@ -81,11 +90,11 @@ tmux list-panes -a -F '#{session_name}	#{window_index}	#{pane_index}	#{pane_pid}
 		if [[ "$agent_args" =~ $resume_re ]]; then
 			chat_id="${BASH_REMATCH[1]}"
 		else
-			agent_cwd="$(readlink -f "/proc/$agent_pid/cwd" 2>/dev/null)" || agent_cwd=""
+			agent_cwd="$(pid_cwd "$agent_pid")" || agent_cwd=""
 			[[ -n "$agent_cwd" ]] && chat_id="$(chat_for_cwd "$agent_cwd")"
 		fi
 		[[ -n "$chat_id" ]] || continue
 
 		printf '%s\t%s\t%s\t%s\t%s\n' \
-			"$session" "$win_idx" "$pane_idx" "$chat_id" "$(readlink -f "/proc/$agent_pid/cwd")" >>"$OUT"
+			"$session" "$win_idx" "$pane_idx" "$chat_id" "$(pid_cwd "$agent_pid")" >>"$OUT"
 	done
