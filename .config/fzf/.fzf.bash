@@ -26,8 +26,9 @@ export FZF_CTRL_T_OPTS="$FZF_DEFAULT_OPTS \
 export FZF_ALT_C_OPTS="$FZF_DEFAULT_OPTS \
   --preview='[ -z {q} ] && \"\$HOME/.config/fzf/preview.sh\" tree . || \"\$HOME/.config/fzf/preview.sh\" tree {}' \
   --bind shift-up:preview-page-up,shift-down:preview-page-down"
-export FZF_CTRL_T_COMMAND='fd -HI --ignore-file $HOME/.config/fzf/.fzffdignore'
-export FZF_ALT_C_COMMAND='fd -HI --type d --ignore-file $HOME/.config/fzf/.fzffdignore'
+# without fd, fzf uses its own file search
+command -v fd >/dev/null && export FZF_CTRL_T_COMMAND='fd -HI --ignore-file $HOME/.config/fzf/.fzffdignore'
+command -v fd >/dev/null && export FZF_ALT_C_COMMAND='fd -HI --type d --ignore-file $HOME/.config/fzf/.fzffdignore'
 
 # `fzf --bash` requires fzf >= 0.48. On machines with only the older
 # apt-packaged fzf, fall back to its bundled bindings instead of erroring.

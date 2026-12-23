@@ -10,6 +10,8 @@ git clone https://github.com/ial-amanna/.dotfiles.git ~/.dotfiles
 
 Open a new terminal and type `t` to start tmux. `install.sh --remove` undoes the setup.
 
+Other Linux systems work too: install the same tools with your package manager. Only git, curl and tmux are required.
+
 Differences from the original:
 
 - `install.sh` sets up tmux, its plugins, gitmux and fzf. It keeps your own `.bashrc` and adds one marked block to it.

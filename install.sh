@@ -35,9 +35,11 @@ for pair in "${links[@]}"; do
 	ln -sfn "$from" "$to"
 done
 
-# Ubuntu calls these fdfind and batcat
-[ -e ~/.local/bin/fd ] || ln -sfn /usr/bin/fdfind ~/.local/bin/fd
-[ -e ~/.local/bin/bat ] || ln -sfn /usr/bin/batcat ~/.local/bin/bat
+# Debian and Ubuntu call these fdfind and batcat
+if [ -f /etc/debian_version ]; then
+	[ -e ~/.local/bin/fd ] || ln -sfn /usr/bin/fdfind ~/.local/bin/fd
+	[ -e ~/.local/bin/bat ] || ln -sfn /usr/bin/batcat ~/.local/bin/bat
+fi
 
 grep -oP "^set -g @plugin '\K[^']+" "$repo/.tmux.conf" | while read -r plugin; do
 	dir=~/.tmux/plugins/"${plugin#*/}"
@@ -64,7 +66,7 @@ fi
 clean_bashrc
 cat >> ~/.bashrc <<EOF
 $start
-if [ -d ~/.dotfiles ]; then
+if [[ \$- == *i* && -d ~/.dotfiles ]]; then
 	export INPUTRC=~/.dotfiles/bash_files/.inputrc
 	. ~/.dotfiles/bash_files/.history_settings
 	. ~/.dotfiles/bash_files/.bash_aliases
