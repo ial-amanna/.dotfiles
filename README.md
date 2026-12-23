@@ -1,3 +1,25 @@
+# Dotfiles
+
+A fork of [nikxk/.dotfiles](https://github.com/nikxk/.dotfiles) by Nikhil Sethukumar, set up for Ubuntu with bash.
+
+```bash
+sudo apt install tmux tree fd-find bat vim wl-clipboard
+git clone https://github.com/ial-amanna/.dotfiles.git ~/.dotfiles
+~/.dotfiles/install.sh
+```
+
+Open a new terminal and type `t` to start tmux. `install.sh --remove` undoes the setup.
+
+Differences from the original:
+
+- `install.sh` sets up tmux, its plugins, gitmux and fzf. It keeps your own `.bashrc` and adds one marked block to it.
+- Windows are named by tmux itself, so no Python package is needed.
+- The `muxile` plugin is left out, because it shares the terminal through an outside server.
+- gitmux is found in `~/.local/bin` as well as `~/go/bin`.
+
+The original README follows.
+
+---
 # Setting up this repo
 
 After [connecting to GitHub with SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent), 
